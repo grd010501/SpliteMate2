@@ -1,1 +1,1 @@
-# SpliteMate2
+# splitemate2
