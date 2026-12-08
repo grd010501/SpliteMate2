@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitMate</title>
+<meta name="claude:search" content="SplitMate is a group planning app styled as a retro desktop with windows and a taskbar. Sign up with a User ID, create groups and add friends by their User ID. Each person marks days as Available, Maybe or Unavailable on a shared month calendar, the best dates show in shades of green, then log shared expenses (split equally or with different amounts) and see who should pay whom, with transfers marked as paid. Purple grid, lime highlights, cyan pixel halftone. Also called a shared availability calendar with a bill splitter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gc-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9fbfd"/><stop offset="1" stop-color="#7fe9f3"/></linearGradient>
+    <linearGradient id="gc-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#effeff"/><stop offset="1" stop-color="#8cebf4"/></linearGradient>
+  </defs>
+  <symbol id="i-folder" viewBox="0 0 64 64">
+    <path d="M6 16a4 4 0 0 1 4-4h14.5a4 4 0 0 1 2.9 1.2L31 17h23a4 4 0 0 1 4 4v3H6z" fill="#b3f3f8"/>
+    <rect x="6" y="22" width="52" height="30" rx="5" fill="url(#gc-b)"/>
+    <rect x="6.5" y="22.5" width="51" height="29" rx="4.5" fill="none" stroke="#fff" stroke-opacity=".75"/>
+  </symbol>
+  <symbol id="i-cal" viewBox="0 0 64 64">
+    <rect x="8" y="10" width="48" height="46" rx="6" fill="#fff"/>
+    <path d="M8 16a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v8H8z" fill="#5eeaf4"/>
+    <rect x="18" y="5" width="4" height="10" rx="2" fill="#261b65"/>
+    <rect x="42" y="5" width="4" height="10" rx="2" fill="#261b65"/>
+    <g fill="#9ff3f9"><rect x="15" y="30" width="6" height="6"/><rect x="25" y="30" width="6" height="6"/><rect x="35" y="30" width="6" height="6"/><rect x="45" y="30" width="6" height="6"/><rect x="15" y="40" width="6" height="6"/><rect x="35" y="40" width="6" height="6"/></g>
+    <rect x="25" y="40" width="6" height="6" fill="#dbfc58"/><rect x="45" y="40" width="6" height="6" fill="#5e3dd8"/>
+  </symbol>
+  <symbol id="i-receipt" viewBox="0 0 64 64">
+    <path d="M14 6h36v50l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="#fff"/>
+    <g fill="#111" fill-opacity=".8"><rect x="21" y="15" width="22" height="3" rx="1.5"/><rect x="21" y="23" width="22" height="3" rx="1.5"/><rect x="21" y="31" width="14" height="3" rx="1.5"/></g>
+    <rect x="21" y="39" width="22" height="7" rx="3.5" fill="#dbfc58"/>
+  </symbol>
+  <symbol id="i-key" viewBox="0 0 64 64">
+    <circle cx="23" cy="32" r="16" fill="url(#gc-b)"/>
+    <circle cx="23" cy="32" r="15.5" fill="none" stroke="#fff" stroke-opacity=".75"/>
+    <circle cx="23" cy="32" r="6" fill="#5e3dd8"/>
+    <rect x="36" y="29" width="23" height="7" rx="3.5" fill="#7fe9f3"/>
+    <rect x="45" y="36" width="5" height="10" rx="2" fill="#7fe9f3"/>
+    <rect x="54" y="36" width="5" height="7" rx="2" fill="#dbfc58"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 64 64">
+    <circle cx="28" cy="24" r="12" fill="url(#gc-b)"/>
+    <path d="M6 56a22 18 0 0 1 44 0z" fill="url(#gc-a)"/>
+    <rect x="44" y="12" width="14" height="5" rx="2.5" fill="#dbfc58"/>
+    <rect x="48.5" y="7.5" width="5" height="14" rx="2.5" fill="#dbfc58"/>
+  </symbol>
+  <symbol id="i-users" viewBox="0 0 64 64">
+    <circle cx="21" cy="25" r="9" fill="url(#gc-a)"/>
+    <path d="M4 54a17 15 0 0 1 34 0z" fill="url(#gc-a)"/>
+    <circle cx="42" cy="22" r="11" fill="url(#gc-b)"/>
+    <path d="M23 54a19 16 0 0 1 38 0z" fill="url(#gc-b)"/>
+    <rect x="38" y="42" width="8" height="6" rx="3" fill="#5e3dd8"/>
+  </symbol>
+  <symbol id="i-coins" viewBox="0 0 64 64">
+    <circle cx="24" cy="40" r="16" fill="url(#gc-a)"/>
+    <circle cx="40" cy="25" r="16" fill="url(#gc-b)"/>
+    <circle cx="40" cy="25" r="15.5" fill="none" stroke="#fff" stroke-opacity=".75"/>
+    <rect x="36" y="21" width="8" height="8" fill="#5e3dd8"/>
+    <rect x="21" y="37" width="6" height="6" fill="#dbfc58"/>
+  </symbol>
+  <symbol id="i-fmini" viewBox="0 0 20 20">
+    <path d="M2 5a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-pix" viewBox="0 0 20 20">
+    <g fill="currentColor"><rect x=".3" y=".3" width="3.4" height="3.4"/><rect x="16.3" y=".3" width="3.4" height="3.4"/><rect x="4.3" y="4.3" width="3.4" height="3.4"/><rect x="12.3" y="4.3" width="3.4" height="3.4"/><rect x="8.3" y="8.3" width="3.4" height="3.4"/><rect x="4.3" y="12.3" width="3.4" height="3.4"/><rect x="12.3" y="12.3" width="3.4" height="3.4"/><rect x=".3" y="16.3" width="3.4" height="3.4"/><rect x="16.3" y="16.3" width="3.4" height="3.4"/></g>
+  </symbol>
+  <symbol id="i-chev-l" viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<div class="desktop" id="desktop">
+  <div class="stage" id="stage">
+
+    <nav class="icons" aria-label="Desktop shortcuts" data-i18n-attr="aria-label">
+      <a class="icon only-guest" href="#welcome" data-route="welcome" style="--n:0"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Welcome</span></a>
+      <a class="icon only-guest" href="#login" data-route="login" style="--n:1"><svg aria-hidden="true"><use href="#i-key"/></svg><span>Log in</span></a>
+      <a class="icon only-guest" href="#signup" data-route="signup" style="--n:2"><svg aria-hidden="true"><use href="#i-user"/></svg><span>Sign up</span></a>
+      <a class="icon only-user" href="#dashboard" data-route="dashboard" style="--n:0"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Dashboard</span></a>
+      <a class="icon only-user" href="#groups" data-route="groups" style="--n:1"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Groups</span></a>
+      <a class="icon only-user" href="#planner" data-route="planner" style="--n:2"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>Planner</span></a>
+      <a class="icon only-user" href="#expenses" data-route="expenses" style="--n:3"><svg aria-hidden="true"><use href="#i-receipt"/></svg><span>Expenses</span></a>
+      <a class="icon only-user" href="#settle" data-route="settle" style="--n:4"><svg aria-hidden="true"><use href="#i-coins"/></svg><span>Settle up</span></a>
+    </nav>
+
+    <section class="win is-home" id="win" aria-labelledby="win-title">
+      <header class="win-bar">
+        <svg class="bar-ico" aria-hidden="true"><use href="#i-fmini"/></svg>
+        <h2 class="win-title" id="win-title">Welcome</h2>
+        <div class="win-ctl">
+          <button type="button" class="ctl" data-ctl="min" aria-label="Minimize window" data-i18n-attr="aria-label"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="7" width="8" height="2" fill="currentColor"/></svg></button>
+          <button type="button" class="ctl" data-ctl="max" aria-label="Maximize window" data-i18n-attr="aria-label"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button type="button" class="ctl" data-ctl="close" aria-label="Close window" data-i18n-attr="aria-label"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+        </div>
+      </header>
+
+      <div class="win-body" id="win-body">
+        <canvas class="halftone" id="halftone" aria-hidden="true"></canvas>
+
+        <div class="views">
+
+          <!-- ============ WELCOME (public landing page) ============ -->
+          <section class="view" id="view-welcome" style="display:none" aria-label="Welcome">
+            <div class="hero">
+              <div class="meta-row">
+                <dl class="meta">
+                  <div><dt data-i18n>Accounts</dt><dd id="m-accounts">0</dd></div>
+                  <div><dt data-i18n="meta.groups">Groups</dt><dd id="m-groups">0</dd></div>
+                </dl>
+                <div class="meta-mid">
+                  <svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><g fill="#111"><rect x="10.5" y="1" width="3" height="5"/><rect x="10.5" y="18" width="3" height="5"/><rect x="1" y="10.5" width="5" height="3"/><rect x="18" y="10.5" width="5" height="3"/><rect x="4" y="4" width="3" height="3"/><rect x="17" y="4" width="3" height="3"/><rect x="4" y="17" width="3" height="3"/><rect x="17" y="17" width="3" height="3"/></g></svg>
+                  <dl class="meta">
+                    <div><dt data-i18n>Time zone</dt><dd id="m-tz">Local</dd></div>
+                    <div><dt data-i18n>Local time</dt><dd class="js-time">00:00:00</dd></div>
+                  </dl>
+                </div>
+                <dl class="meta meta-end">
+                  <div><dt data-i18n>Storage</dt><dd data-i18n>Server</dd></div>
+                  <div><dt data-i18n>Status</dt><dd data-i18n>Logged out</dd></div>
+                </dl>
+              </div>
+
+              <div class="hero-main">
+                <dl class="meta">
+                  <div><dt data-i18n>Incoming message</dt><dd><span class="js-scramble">True</span></dd></div>
+                  <div><dt data-i18n>From</dt><dd><mark class="hl hl-sm" style="--d:.35s"><span class="js-scramble">SplitMate</span></mark></dd></div>
+                </dl>
+                <h1 class="display" data-i18n="hero.title">Find the <mark class="hl" style="--d:.55s">date</mark> everyone is free, then <mark class="hl" style="--d:.95s">split the bill</mark> fairly.</h1>
+                <dl class="meta">
+                  <div><dd data-i18n>--- End of transcript ---</dd></div>
+                  <div><dd data-i18n="hero.sent">Sent from a <mark class="hl hl-sm" style="--d:1.3s">shared calendar</mark></dd></div>
+                </dl>
+                <div class="cta">
+                  <a class="btn btn-action" href="#signup" data-i18n>Create an account</a>
+                  <a class="btn btn-primary" href="#login">Log in</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="sheet">
+              <div class="stack">
+                <div class="sec-title"><h2 data-i18n>How It Works</h2></div>
+                <div class="steps">
+                  <div class="step"><span class="lbl">01</span><h3 data-i18n>Sign Up and Invite Friends</h3><p data-i18n>Create an account, start a group, and invite friends using their User IDs. Only registered users can join.</p></div>
+                  <div class="step"><span class="lbl">02</span><h3 data-i18n>Mark Your Available Dates</h3><p data-i18n>Choose Available, Maybe, or Unavailable for each date. The calendar gets greener as more people are available.</p></div>
+                  <div class="step"><span class="lbl">03</span><h3 data-i18n>Split Expenses</h3><p data-i18n>Add expenses and choose an equal split or set different amounts for each person. Keep track of who owes whom and mark payments as paid.</p></div>
+                </div>
+              </div>
+
+              <div class="home-grid">
+                <div class="stack">
+                  <div class="sec-title"><h2 data-i18n>About</h2></div>
+                  <div class="about about-one">
+                    <p data-i18n>SplitMate helps college students, roommates, and friends plan trips and get-togethers while keeping track of shared expenses in one place.</p>
+                    <p data-i18n>Accounts and data are saved on the server. Log in from any browser or device to see the same groups, dates, and expenses.</p>
+                  </div>
+                  <p class="foot" data-i18n>CS381 Project Prototype by Gayeon Hwang</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ LOG IN ============ -->
+          <section class="view app" id="view-login" style="display:none" aria-label="Log in">
+            <header class="app-head">
+              <span class="eyebrow" data-i18n>Account &mdash; Log in</span>
+              <h1 class="h-page">Log in</h1>
+              <p class="lede" data-i18n>Welcome back. Use your User ID and password.</p>
+            </header>
+            <div class="app-body">
+              <div class="auth-grid">
+                <form class="auth-card" id="form-login" novalidate>
+                  <p class="formmsg" id="li-msg" role="status" style="display:none"></p>
+                  <div class="field">
+                    <label class="lbl" for="li-id">User ID</label>
+                    <input class="input" id="li-id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="li-id-err">
+                    <p class="err" id="li-id-err" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label class="lbl" for="li-pw" data-i18n>Password</label>
+                    <input class="input" id="li-pw" type="password" autocomplete="current-password" aria-describedby="li-pw-err">
+                    <p class="err" id="li-pw-err" role="alert"></p>
+                  </div>
+                  <div class="gc-actions">
+                    <button type="submit" class="btn btn-action">Log in</button>
+                    <a class="btn btn-ghost" href="#signup" data-i18n>Create an account</a>
+                  </div>
+                </form>
+                <aside class="panel" aria-labelledby="h-li-note">
+                  <h3 id="h-li-note" data-i18n>Log in from anywhere</h3>
+                  <ul class="notes">
+                    <li data-i18n>Your account is saved on the server, so any browser or device shows the same groups, dates and expenses.</li>
+                    <li data-i18n>Passwords cannot be reset yet, so keep yours somewhere safe.</li>
+                  </ul>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ SIGN UP ============ -->
+          <section class="view app" id="view-signup" style="display:none" aria-label="Sign up">
+            <header class="app-head">
+              <span class="eyebrow" data-i18n>Account &mdash; Sign up</span>
+              <h1 class="h-page" data-i18n>Create an account</h1>
+              <p class="lede" data-i18n>Choose a User ID friends can use to add you to their groups.</p>
+            </header>
+            <div class="app-body">
+              <div class="auth-grid">
+                <form class="auth-card" id="form-signup" novalidate>
+                  <p class="formmsg" id="su-msg" role="alert" style="display:none"></p>
+                  <div class="field">
+                    <label class="lbl" for="su-id">User ID</label>
+                    <div class="idrow">
+                      <input class="input" id="su-id" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="su-id-hint su-id-status">
+                      <button type="button" class="btn btn-sm btn-outline" id="btn-check-id" data-i18n>Check availability</button>
+                    </div>
+                    <p class="hint" id="su-id-hint" data-i18n>3 to 20 characters: letters, numbers, dots, dashes, underscores. Not case sensitive.</p>
+                    <p class="status-line" id="su-id-status" role="status" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label class="lbl" for="su-name" data-i18n="su.name">Display name <span class="opt">(optional)</span></label>
+                    <input class="input" id="su-name" type="text" maxlength="30" autocomplete="nickname" aria-describedby="su-name-err">
+                    <p class="err" id="su-name-err" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label class="lbl" for="su-pw" data-i18n>Password</label>
+                    <input class="input" id="su-pw" type="password" autocomplete="new-password" aria-describedby="su-pw-hint su-pw-err">
+                    <p class="hint" id="su-pw-hint" data-i18n>At least 6 characters.</p>
+                    <p class="err" id="su-pw-err" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label class="lbl" for="su-pw2" data-i18n>Confirm password</label>
+                    <input class="input" id="su-pw2" type="password" autocomplete="new-password" aria-describedby="su-pw2-err">
+                    <p class="err" id="su-pw2-err" role="alert"></p>
+                  </div>
+                  <div class="gc-actions">
+                    <button type="submit" class="btn btn-action" data-i18n>Create account</button>
+                    <a class="btn btn-ghost" href="#login" data-i18n>I have an account</a>
+                  </div>
+                </form>
+                <aside class="panel" aria-labelledby="h-su-note">
+                  <h3 id="h-su-note" data-i18n>Good to know</h3>
+                  <ul class="notes">
+                    <li data-i18n>Your User ID is how friends add you, so share it with them.</li>
+                    <li data-i18n>Two IDs that differ only by capital letters count as the same ID.</li>
+                    <li data-i18n>Your account is saved on the server, so you can log in from any browser or device.</li>
+                  </ul>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ DASHBOARD ============ -->
+          <section class="view app" id="view-dashboard" style="display:none" aria-label="Dashboard">
+            <header class="app-head">
+              <span class="eyebrow" data-i18n>01 &mdash; Dashboard</span>
+              <h1 class="h-page" data-i18n="dash.hi">Hi, <span id="d-name">friend</span></h1>
+              <p class="lede" data-i18n="dash.lede">Signed in as <b class="mono" id="d-uid"></b>. Jump into a group, check the best date or see who owes what.</p>
+              <div class="gc-actions">
+                <a class="btn btn-action" href="#groups" data-i18n>Manage groups</a>
+              </div>
+            </header>
+            <div class="app-body">
+              <div class="tiles">
+                <div class="tile"><span class="lbl" data-i18n>Active group</span><b class="t-text" id="d-group">None yet</b><span id="d-count-sub">0 groups in total</span></div>
+                <div class="tile"><span class="lbl" data-i18n>Best date</span><b class="t-text" id="d-best">None yet</b><span id="d-best-sub"></span></div>
+                <div class="tile"><span class="lbl" data-i18n>Your balance</span><b id="d-net">$0.00</b><span id="d-net-sub"></span></div>
+              </div>
+
+              <div class="stack">
+                <div class="sec-title"><h2 data-i18n>Your groups</h2></div>
+                <ul class="gcards" id="d-groups"></ul>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ============ GROUPS ============ -->
+          <section class="view app" id="view-groups" style="display:none" aria-label="Groups">
+            <header class="app-head">
+              <span class="eyebrow" data-i18n>02 &mdash; Groups</span>
+              <h1 class="h-page" data-i18n>Groups &amp; members</h1>
+              <p class="lede" data-i18n>Create a group, then add friends by their User ID. Each group keeps its own calendar and expenses.</p>
+            </header>
+            <div class="app-body">
+              <div class="groups-grid">
+                <div class="stack">
+                  <div class="sec-title"><h2 data-i18n>Your groups</h2></div>
+                  <ul class="gcards" id="grp-list"></ul>
+                  <div><button type="button" class="btn btn-action" id="btn-add-group" aria-expanded="false" aria-controls="form-newgroup" data-i18n>+ Add group</button></div>
+                  <form class="auth-card" id="form-newgroup" style="display:none" novalidate>
+                    <div class="field">
+                      <label class="lbl" for="ng-name" data-i18n>Group name</label>
+                      <input class="input" id="ng-name" type="text" maxlength="30" autocomplete="off" placeholder="Spring break trip" data-i18n-attr="placeholder" aria-describedby="ng-name-err">
+                      <p class="err" id="ng-name-err" role="alert"></p>
+                    </div>
+                    <div class="field">
+                      <label class="lbl" for="ng-cur" data-i18n>Currency</label>
+                      <select class="select" id="ng-cur" aria-describedby="ng-cur-hint">
+                        <option value="USD" data-i18n>US dollar ($)</option>
+                        <option value="KRW" data-i18n>Korean won (₩)</option>
+                      </select>
+                      <p class="hint" id="ng-cur-hint" data-i18n>Everyone in the group sees amounts in this currency. It cannot be changed later.</p>
+                    </div>
+                    <div class="gc-actions">
+                      <button type="submit" class="btn btn-action" data-i18n>Create group</button>
+                      <button type="button" class="btn btn-ghost" id="btn-ng-cancel" data-i18n>Cancel</button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="stack" id="mem-panel" style="display:none">
+                  <div class="sec-title"><h2 id="mem-title">Members</h2></div>
+                  <ul class="mem-list2" id="mem-list"></ul>
+                  <p class="formmsg" id="mem-msg" role="alert" style="display:none"></p>
+                  <form class="auth-card" id="form-addm" novalidate>
+                    <div class="field">
+                      <label class="lbl" for="am-id" data-i18n>Add a member by User ID</label>
+                      <div class="idrow">
+                        <input class="input" id="am-id" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="friend_id" aria-describedby="am-id-err">
+                        <button type="submit" class="btn btn-sm btn-action" data-i18n>Add member</button>
+                      </div>
+                      <p class="err" id="am-id-err" role="alert"></p>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ PLANNER ============ -->
+          <section class="view app" id="view-planner" style="display:none" aria-label="Group planner">
+            <header class="app-head">
+              <span class="eyebrow" data-i18n>03 &mdash; Planner</span>
+              <h1 class="h-page" data-i18n>Group Planner</h1>
+              <label class="gsel has-group"><span class="lbl">Group</span><select class="select js-group-select" aria-label="Active group" data-i18n-attr="aria-label"></select></label>
+            </header>
+            <div class="app-body">
+              <div class="no-group empty-card" style="display:none">
+                <h2 data-i18n>No group yet</h2>
+                <p class="lede" data-i18n>Create a group on the Groups page and add the people who are coming.</p>
+                <a class="btn btn-action" href="#groups" data-i18n>Go to Groups</a>
+              </div>
+
+              <div class="has-group planner-grid">
+                <section class="cal-card" aria-label="Availability calendar" data-i18n-attr="aria-label">
+                  <div class="cal-bar">
+                    <h2 class="cal-title" id="cal-title" aria-live="polite">Month</h2>
+                    <div class="cal-nav">
+                      <button type="button" class="btn btn-sm btn-pill btn-ghost" id="cal-prev" aria-label="Previous month" data-i18n-attr="aria-label"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+                      <button type="button" class="btn btn-sm btn-pill btn-ghost" id="cal-today" data-i18n>Today</button>
+                      <button type="button" class="btn btn-sm btn-pill btn-ghost" id="cal-next" aria-label="Next month" data-i18n-attr="aria-label"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+                    </div>
+                  </div>
+
+                  <p class="who-me" id="who-me"></p>
+
+                  <div class="bulk" id="bulk" style="display:none">
+                    <div class="bulk-in">
+                      <p class="bulk-text"><b id="bulk-count">0 dates selected</b></p>
+                      <div class="bulk-actions">
+                        <button type="button" class="btn btn-sm s-A" data-s="A" data-i18n>Available</button>
+                        <button type="button" class="btn btn-sm s-M" data-s="M" data-i18n>Maybe</button>
+                        <button type="button" class="btn btn-sm s-U" data-s="U" data-i18n>Unavailable</button>
+                        <button type="button" class="btn btn-sm btn-ghost" data-s="X" data-i18n>Remove my answer</button>
+                        <button type="button" class="btn btn-sm btn-outline" data-act="clear-sel" id="btn-clear-sel" data-i18n>Clear selection</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="weekdays" aria-hidden="true"><span data-i18n>Sun</span><span data-i18n>Mon</span><span data-i18n>Tue</span><span data-i18n>Wed</span><span data-i18n>Thu</span><span data-i18n>Fri</span><span data-i18n>Sat</span></div>
+                  <div class="cal-grid" id="cal-grid" role="group" aria-label="Days of the month" data-i18n-attr="aria-label"></div>
+
+                  <div class="legend">
+                    <div class="ramp" aria-hidden="true"><i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><i class="lv5"></i></div>
+                    <span data-i18n>Few free to everyone free</span>
+                    <span class="key" data-i18n="planner.key"><b class="mk" data-s="A">A</b>Your answer: Available <b class="mk" data-s="M">M</b>Maybe <b class="mk" data-s="U">U</b>Unavailable</span>
+                  </div>
+                </section>
+
+                <aside class="side" aria-label="Day details and members" data-i18n-attr="aria-label">
+                  <section class="panel" aria-labelledby="h-day">
+                    <h3 id="h-day" data-i18n>Day details</h3>
+                    <div id="day-body"></div>
+                  </section>
+                  <section class="panel" aria-labelledby="h-best">
+                    <h3 id="h-best" data-i18n>Best upcoming dates</h3>
+                    <div id="best-body"></div>
+                  </section>
+                  <section class="panel" aria-labelledby="h-mem">
+                    <h3 id="h-mem" data-i18n>Members</h3>
+                    <ul class="mem-list" id="member-list"></ul>
+                    <div><a class="btn btn-sm btn-outline" href="#groups" data-i18n>Manage members</a></div>
+                  </section>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ EXPENSES ============ -->
+          <section class="view app" id="view-expenses" style="display:none" aria-label="Expenses">
+            <header class="app-head">
+              <span class="eyebrow" data-i18n>04 &mdash; Expenses</span>
+              <h1 class="h-page">Expenses</h1>
+              <div class="head-row has-group">
+                <label class="gsel"><span class="lbl">Group</span><select class="select js-group-select" aria-label="Active group" data-i18n-attr="aria-label"></select></label>
+                <button type="button" class="btn btn-action" id="btn-add-exp" aria-expanded="false" aria-controls="form-exp" data-i18n>Add an expense</button>
+              </div>
+            </header>
+            <div class="app-body">
+              <div class="no-group empty-card" style="display:none">
+                <h2 data-i18n>No group yet</h2>
+                <p class="lede" data-i18n>Create a group on the Groups page to start splitting costs.</p>
+                <a class="btn btn-action" href="#groups" data-i18n>Go to Groups</a>
+              </div>
+
+              <div class="has-group" style="display:grid;gap:24px">
+                <form id="form-exp" data-mode="equal" style="display:none" novalidate>
+                  <h3 class="form-title" id="form-title">New expense</h3>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="lbl" for="e-item" data-i18n>Title</label>
+                      <input class="input" id="e-item" type="text" maxlength="40" autocomplete="off" placeholder="Groceries" data-i18n-attr="placeholder" aria-describedby="e-item-err">
+                      <p class="err" id="e-item-err" role="alert"></p>
+                    </div>
+                    <div class="field">
+                      <label class="lbl" for="e-amount" id="e-amount-lbl">Total (USD)</label>
+                      <input class="input" id="e-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="12.50" aria-describedby="e-amount-err">
+                      <p class="err" id="e-amount-err" role="alert"></p>
+                    </div>
+                    <div class="field span2">
+                      <label class="lbl" for="e-payer" data-i18n>Paid by</label>
+                      <select class="select" id="e-payer"></select>
+                    </div>
+                    <fieldset class="field span2 fs">
+                      <legend class="lbl" data-i18n>Split method</legend>
+                      <div class="chips">
+                        <label class="radio"><input type="radio" name="e-mode" value="equal" checked><span data-i18n>Split equally</span></label>
+                        <label class="radio"><input type="radio" name="e-mode" value="custom"><span data-i18n>Set different amounts</span></label>
+                      </div>
+                    </fieldset>
+                    <fieldset class="field span2 fs">
+                      <legend class="lbl" data-i18n>Shared by</legend>
+                      <ul class="parts" id="e-parts"></ul>
+                      <p class="sumline" id="e-sum" aria-live="polite">Enter the total to see each share.</p>
+                      <p class="err" id="e-parts-err" role="alert"></p>
+                    </fieldset>
+                    <div class="span2 form-actions">
+                      <button type="submit" class="btn btn-action" id="btn-exp-save" data-i18n>Save expense</button>
+                      <button type="button" class="btn btn-ghost" id="btn-exp-cancel" data-i18n>Cancel</button>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="tiles">
+                  <div class="tile"><span class="lbl" data-i18n>Total spent</span><b id="t-total">$0.00</b><span data-i18n>Across all expenses</span></div>
+                  <div class="tile"><span class="lbl" data-i18n>Unsettled</span><b id="t-unsettled">$0.00</b><span><a href="#settle" data-i18n>See who pays whom</a></span></div>
+                  <div class="tile"><span class="lbl" data-i18n="tile.expenses">Expenses</span><b id="t-count">0</b><span data-i18n>Logged in this group</span></div>
+                </div>
+
+                <div class="stack">
+                  <div class="sec-title"><h2 data-i18n>Balances</h2><span class="tag tag-info" data-i18n>Unsettled</span></div>
+                  <div class="bal-grid" id="balances"></div>
+                </div>
+
+                <div class="stack">
+                  <div class="sec-title"><h2 data-i18n>Records</h2></div>
+                  <ul class="records" id="records"></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ SETTLE UP ============ -->
+          <section class="view app" id="view-settle" style="display:none" aria-label="Settle up">
+            <header class="app-head">
+              <span class="eyebrow" data-i18n>05 &mdash; Settle up</span>
+              <h1 class="h-page">Settle up</h1>
+              <label class="gsel has-group"><span class="lbl">Group</span><select class="select js-group-select" aria-label="Active group" data-i18n-attr="aria-label"></select></label>
+            </header>
+            <div class="app-body">
+              <div class="no-group empty-card" style="display:none">
+                <h2 data-i18n>No group yet</h2>
+                <p class="lede" data-i18n>Create a group on the Groups page and log some expenses first.</p>
+                <a class="btn btn-action" href="#groups" data-i18n>Go to Groups</a>
+              </div>
+
+              <div class="has-group" style="display:grid;gap:24px">
+                <div class="tiles">
+                  <div class="tile"><span class="lbl" data-i18n>Total spent</span><b id="s-spent">$0.00</b><span data-i18n>Across all expenses</span></div>
+                  <div class="tile"><span class="lbl" data-i18n>Settled so far</span><b id="s-settled">$0.00</b><span data-i18n>Marked as paid</span></div>
+                  <div class="tile"><span class="lbl" data-i18n>Still unsettled</span><b id="s-unsettled">$0.00</b><span data-i18n>Waiting to be sent</span></div>
+                </div>
+                <div class="prog-wrap">
+                  <div class="prog" id="s-prog" role="progressbar" aria-label="Settled share" data-i18n-attr="aria-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+                  <span class="lbl" id="s-prog-text">Nothing to settle yet</span>
+                </div>
+
+                <div class="stack">
+                  <div class="sec-title"><h2 data-i18n>Who pays whom</h2><span class="tag tag-info" id="s-count">None open</span></div>
+                  <ul class="payers" id="s-transfers"></ul>
+                </div>
+
+                <div class="stack">
+                  <div class="sec-title"><h2 data-i18n>Each person&rsquo;s balance</h2></div>
+                  <div class="bal-grid" id="s-balances"></div>
+                </div>
+
+                <div class="stack">
+                  <div class="sec-title"><h2 data-i18n>Payment history</h2></div>
+                  <ul class="hist" id="s-history"></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ TASKBAR ============ -->
+  <div class="taskbar">
+    <button type="button" class="start" id="btn-start" aria-expanded="false" aria-controls="startmenu"><svg aria-hidden="true"><use href="#i-pix"/></svg><span class="start-text">Start</span></button>
+    <nav class="tabs" aria-label="Windows" data-i18n-attr="aria-label">
+      <a class="tab only-guest" href="#welcome" data-route="welcome"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Welcome</span></a>
+      <a class="tab only-guest" href="#login" data-route="login"><svg aria-hidden="true"><use href="#i-key"/></svg><span>Log in</span></a>
+      <a class="tab only-guest" href="#signup" data-route="signup"><svg aria-hidden="true"><use href="#i-user"/></svg><span>Sign up</span></a>
+      <a class="tab only-user" href="#dashboard" data-route="dashboard"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Dashboard</span></a>
+      <a class="tab only-user" href="#groups" data-route="groups"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Groups</span></a>
+      <a class="tab only-user" href="#planner" data-route="planner"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>Planner</span></a>
+      <a class="tab only-user" href="#expenses" data-route="expenses"><svg aria-hidden="true"><use href="#i-receipt"/></svg><span>Expenses</span></a>
+      <a class="tab only-user" href="#settle" data-route="settle"><svg aria-hidden="true"><use href="#i-coins"/></svg><span>Settle up</span></a>
+    </nav>
+    <div class="tray">
+      <button type="button" class="userchip only-user" data-act="logout" aria-label="Log out" data-i18n-attr="aria-label"><span class="uc-id js-me-id"></span><span class="uc-out" data-i18n>Log out</span></button>
+      <div class="langsw" role="group" aria-label="Language" data-i18n-attr="aria-label">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false" lang="ko" title="한국어">한</button>
+      </div>
+      <span class="save" id="save-ind"><i></i><span class="save-text" id="save-text">Synced</span></span>
+      <span id="clock"><span class="clock-date">Mon Jan 1</span> <span class="clock-time">12:00 AM</span></span>
+    </div>
+  </div>
+
+  <div class="startmenu" id="startmenu" style="display:none">
+    <a class="only-guest" href="#welcome"><svg aria-hidden="true"><use href="#i-folder"/></svg>Welcome</a>
+    <a class="only-guest" href="#login"><svg aria-hidden="true"><use href="#i-key"/></svg>Log in</a>
+    <a class="only-guest" href="#signup"><svg aria-hidden="true"><use href="#i-user"/></svg>Sign up</a>
+    <a class="only-user" href="#dashboard"><svg aria-hidden="true"><use href="#i-folder"/></svg>Dashboard</a>
+    <a class="only-user" href="#groups"><svg aria-hidden="true"><use href="#i-users"/></svg>Groups</a>
+    <a class="only-user" href="#planner"><svg aria-hidden="true"><use href="#i-cal"/></svg>Planner</a>
+    <a class="only-user" href="#expenses"><svg aria-hidden="true"><use href="#i-receipt"/></svg>Expenses</a>
+    <a class="only-user" href="#settle"><svg aria-hidden="true"><use href="#i-coins"/></svg>Settle up</a>
+    <hr>
+    <button type="button" class="only-user" data-act="new-group"><svg aria-hidden="true"><use href="#i-pix"/></svg><span data-i18n>New group</span></button>
+    <button type="button" class="only-user" data-act="logout"><svg aria-hidden="true"><use href="#i-pix"/></svg><span data-i18n>Log out</span> <span class="sm-id js-me-id"></span></button>
+    <hr>
+    <div class="sm-lang" role="group" aria-label="Language" data-i18n-attr="aria-label">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
+      <button type="button" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+</div>
+
+<script src="js/vendor/jquery.min.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/lang-ko.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/core.js"></script>
+<script src="js/view-auth.js"></script>
+<script src="js/view-dash.js"></script>
+<script src="js/view-groups.js"></script>
+<script src="js/view-planner.js"></script>
+<script src="js/view-expenses.js"></script>
+<script src="js/view-settle.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
